@@ -1,0 +1,29 @@
+<dialog id="lead" aria-labelledby="l_h">
+<button class="x" id="l_x" type="button" aria-label="Schließen">×</button>
+<form class="lw" id="l_form" novalidate>
+<h2 id="l_h">Deinen Businessplan als PDF erhalten</h2>
+<p class="small" id="l_p" style="margin:0"></p>
+<div class="two">
+<label for="l_vn">Vorname<input id="l_vn" name="vorname" autocomplete="given-name" required></label>
+<label for="l_nn">Nachname<input id="l_nn" name="nachname" autocomplete="family-name" required></label>
+</div>
+<label for="l_em">E-Mail<input id="l_em" name="email" type="email" autocomplete="email" required></label>
+<label for="l_tel">Telefon (optional, für Rückfragen)<input id="l_tel" name="telefon" type="tel" autocomplete="tel"></label>
+<div class="two">
+<label for="l_st">Ich bin<select id="l_st" name="status"><option>in der Gründungsphase</option><option>seit unter 3 Jahren selbstständig</option><option>Inhaber eines bestehenden KMU</option><option>an einer Übernahme interessiert</option><option>Beraterin oder Berater</option></select></label>
+<label for="l_zr">Start geplant<select id="l_zr" name="zeitraum"><option>in den nächsten 3 Monaten</option><option>in 3 bis 6 Monaten</option><option>in über 6 Monaten</option><option>bereits gestartet</option></select></label>
+</div>
+<label for="l_thema">Thema<select id="l_thema" name="thema"><option>Businessplan</option><option>Fördermittelantrag</option><option>Gründungscoaching (AVGS)</option><option>Businessplan-Check</option><option>Finanzierung / Bankgespräch</option><option>Nachfolge / Übernahme</option><option>Restrukturierung</option></select></label>
+<label for="l_msg">Nachricht (optional)<textarea id="l_msg" name="nachricht" rows="2"></textarea></label>
+<label class="cb"><input type="checkbox" id="l_ds" required><span>Ich habe die <a href="/datenschutz/">Datenschutzhinweise</a> gelesen und bin einverstanden, dass meine Angaben zur Erstellung des Plans und zur Bearbeitung meiner Anfrage verarbeitet werden.</span></label>
+<label class="cb"><input type="checkbox" id="l_pro"><span>Ja, ich möchte eine kostenlose Einschätzung zum Profi-Businessplan und zu passenden Förderprogrammen per E-Mail oder Telefon.</span></label>
+<label class="cb"><input type="checkbox" id="l_nl"><span>Ich möchte über neue Förderprogramme und Fristen informiert werden (jederzeit abbestellbar).</span></label>
+<p class="err" id="l_err"></p>
+<button class="btn big" type="submit" id="l_s">Businessplan als PDF erhalten</button>
+</form>
+<div class="lw" id="l_done" hidden>
+<h2>Geschafft</h2>
+<div class="ok"><p id="l_dt" style="margin:0"></p></div>
+<p class="small" style="margin:0">Nächster Schritt: Nimm deinen Plan mit zur Bank oder lass ihn von uns prüfen, bevor du Förderanträge stellst.</p>
+</div>
+</dialog>

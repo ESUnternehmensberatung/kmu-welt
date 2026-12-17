@@ -1,0 +1,70 @@
+# KMU-Welt
+
+> Unabhängiges Portal für Gründer und kleine und mittlere Unternehmen in Deutschland: Businessplan-Generator mit 36-Monats-Finanzplan, Fördermittel-Check und geprüfte Ratgeber zu Gründung, Finanzierung, Fördermitteln, Nachfolge, Franchise und Unternehmensführung.
+
+## Existenzgründung
+- [Existenzgründung in Deutschland](https://www.kmu-welt.de/existenzgruendung/): Alles für deine Existenzgründung: Schritte, Rechtsformen, Gründungszuschuss, Einstiegsgeld, Coaching und Checklisten – aktuell geprüft.
+- [Gründerleitfaden: in 12 Schritten zum eigenen Unternehmen](https://www.kmu-welt.de/existenzgruendung/gruenderleitfaden/): Schritt für Schritt selbstständig machen: Idee, Förderung, Businessplan, Finanzierung, Anmeldung, Steuern und Versicherungen – in der richtigen Reihenfolge.
+- [Gründungszuschuss: Voraussetzungen, Höhe und Antrag](https://www.kmu-welt.de/existenzgruendung/gruendungszuschuss/): Gründungszuschuss nach § 93 SGB III: wer ihn bekommt, wie hoch er ist, welche Unterlagen nötig sind und warum er abgelehnt wird. Aktuell geprüft.
+- [Einstiegsgeld: Gründen aus der Grundsicherung](https://www.kmu-welt.de/existenzgruendung/einstiegsgeld/): Seit Juli 2026 heißt das Bürgergeld Grundsicherungsgeld. Was das für Gründer bedeutet: Einstiegsgeld nach § 16b SGB II, Zuschüsse bis 5.000 € und Coaching.
+- [Gründungscoaching mit AVGS](https://www.kmu-welt.de/existenzgruendung/avgs-gruendungscoaching/): Mit dem Aktivierungs- und Vermittlungsgutschein (AVGS) bezahlen Agentur für Arbeit oder Jobcenter dein Gründungscoaching vollständig. So beantragst du ihn.
+- [Rechtsformen im Vergleich](https://www.kmu-welt.de/existenzgruendung/rechtsformen/): Welche Rechtsform passt zu deiner Gründung? Haftung, Kapital, Kosten, Steuern und Aufwand von Einzelunternehmen, GbR, UG, GmbH und GmbH & Co. KG im Vergleich.
+- [Nebenberuflich gründen](https://www.kmu-welt.de/existenzgruendung/nebenberuflich-gruenden/): Nebenberuflich selbstständig: was du mit dem Arbeitgeber klären musst, wann die Krankenkasse dich als hauptberuflich einstuft, Kleinunternehmerregelung und Förderung.
+- [Tragfähigkeitsbescheinigung](https://www.kmu-welt.de/existenzgruendung/tragfaehigkeitsbescheinigung/): Die Tragfähigkeitsbescheinigung einer fachkundigen Stelle ist Pflicht für den Gründungszuschuss. Wer sie ausstellt, was sie kostet und worauf geprüft wird.
+- [Gründer-Checkliste: alle Anmeldungen und Pflichten](https://www.kmu-welt.de/existenzgruendung/gruender-checkliste/): Die vollständige Checkliste für die Gründung: Gewerbeanmeldung, Finanzamt, Handelsregister, Kammer, Berufsgenossenschaft, Versicherungen, Konto und E-Rechnung.
+
+## Businessplan
+- [Businessplan erstellen – kostenlos und bankfähig](https://www.kmu-welt.de/businessplan/): Businessplan kostenlos erstellen: Aufbau, Inhalte, Finanzplan und Vorlagen für über 20 Branchen. Mit Generator, der Kapitalbedarf und Break-even sofort berechnet.
+- [Aufbau und Inhalt eines Businessplans](https://www.kmu-welt.de/businessplan/aufbau-inhalt/): Welche Kapitel gehören in einen Businessplan? Zusammenfassung, Gründerprofil, Angebot, Markt, Wettbewerb, Marketing, Organisation, SWOT und Finanzplan – mit Leitfragen.
+- [Der Finanzplan im Businessplan](https://www.kmu-welt.de/businessplan/finanzplan/): So erstellst du den Finanzplan für deinen Businessplan: Investitionsplan, Kapitalbedarf, Rentabilitätsvorschau, Liquiditätsplan und Privatentnahme – mit Beispielrechnung.
+- [Businessplan-Vorlage und Muster](https://www.kmu-welt.de/businessplan/businessplan-vorlage/): Kostenlose Businessplan-Vorlage mit Finanzplan als PDF: So nutzt du Muster und Beispiele richtig – und welche Fehler Banken sofort erkennen.
+- [Businessplan für die Bank](https://www.kmu-welt.de/businessplan/businessplan-bank/): Was Banken im Businessplan prüfen: Kapitaldienstfähigkeit, Eigenkapital, Sicherheiten, Branchenerfahrung. So bereitest du dich auf das Kreditgespräch vor.
+- [SWOT-Analyse und Marktanalyse](https://www.kmu-welt.de/businessplan/swot-marktanalyse/): So erstellst du Marktanalyse, Wettbewerbsanalyse und SWOT für deinen Businessplan – mit kostenlosen Datenquellen und Beispiel.
+
+## Finanzierung
+- [Finanzierung für Gründer und KMU](https://www.kmu-welt.de/finanzierung/): Eigenkapital, Förderkredit, Bankdarlehen, Bürgschaft, Beteiligung: So finanzierst du Gründung, Übernahme und Wachstum – mit dem richtigen Mix und in der richtigen Reihenfolge.
+- [Gründungsfinanzierung](https://www.kmu-welt.de/finanzierung/gruendungsfinanzierung/): Gründungsfinanzierung Schritt für Schritt: Kapitalbedarf ermitteln, Eigenkapital, Förderkredite, Mikrokredite, Bürgschaften und Zuschüsse kombinieren.
+- [ERP-Gründerkredit – StartGeld (KfW 067)](https://www.kmu-welt.de/finanzierung/kfw-startgeld/): Das KfW-StartGeld finanziert seit Dezember 2025 bis zu 200.000 € für Gründung, Übernahme und junge Unternehmen – auch im Nebenerwerb. Voraussetzungen und Antrag.
+- [Bürgschaften der Bürgschaftsbanken](https://www.kmu-welt.de/finanzierung/buergschaft/): Wie Bürgschaftsbanken fehlende Sicherheiten ersetzen: bis zu 80 % des Kredits, Bürgschaft ohne Bank, Kosten und Ablauf – für Gründung, Übernahme und Wachstum.
+- [Das Bankgespräch vorbereiten](https://www.kmu-welt.de/finanzierung/bankgespraech/): So bereitest du das Bankgespräch vor: Unterlagen, Ablauf, die zehn häufigsten Fragen und typische Fehler – für Gründungs- und Unternehmenskredite.
+- [Beteiligungskapital für Gründer und KMU](https://www.kmu-welt.de/finanzierung/beteiligungskapital/): Wann Beteiligungskapital sinnvoll ist: Business Angels, Venture Capital, Mittelständische Beteiligungsgesellschaften und Crowdfunding im Vergleich.
+
+## Fördermittel
+- [Fördermittel für Gründer und KMU](https://www.kmu-welt.de/foerdermittel/): Welche Fördermittel gibt es 2027? Zuschüsse, Förderkredite, Bürgschaften, Steuerförderung und geförderte Beratung für Gründer und KMU – geprüft und mit Check.
+- [Fördermittel-Check](https://www.kmu-welt.de/foerdermittel/check/): Kostenloser Fördermittel-Check für Gründer und KMU: Zuschüsse, Förderkredite, Bürgschaften und Steuerförderung nach Situation, Vorhaben, Kapitalbedarf und Bundesland.
+- [Fördermittel richtig beantragen](https://www.kmu-welt.de/foerdermittel/foerdermittel-beantragen/): So beantragst du Fördermittel richtig: vorzeitiger Maßnahmebeginn, Hausbankprinzip, De-minimis, Kumulierung, Verwendungsnachweis – die sieben wichtigsten Regeln.
+- [BAFA-Förderung für Unternehmensberatung](https://www.kmu-welt.de/foerdermittel/bafa-beratungsfoerderung/): BAFA-Förderung von Unternehmensberatungen für KMU: 50 bis 80 % Zuschuss auf bis zu 3.500 € Beratungskosten. Voraussetzungen, Antrag ab 2027 mit ELSTER oder BundID.
+- [Förderung für Digitalisierung und Innovation](https://www.kmu-welt.de/foerdermittel/digitalisierung-innovation/): Fördermittel für Digitalisierung, KI und Innovation: ZIM, ERP-Digitalisierungs- und Innovationskredit, Forschungszulage, EXIST, SPRIND und kostenlose Mittelstand-Digital-Zentren.
+- [Förderung für Weiterbildung und Personal](https://www.kmu-welt.de/foerdermittel/qualifizierung-personal/): Weiterbildung von Beschäftigten fördern lassen: Lehrgangskosten und Lohnzuschüsse nach § 82 SGB III, Qualifizierungsgeld und Eingliederungszuschuss für Neueinstellungen.
+- [Steuerliche Förderung für Investitionen](https://www.kmu-welt.de/foerdermittel/steuerliche-foerderung/): Investitionsabzugsbetrag und Sonderabschreibung nach § 7g EStG, degressive Abschreibung bis Ende 2027 und Forschungszulage: So senkst du die Steuer auf Investitionen.
+
+## Unternehmertum
+- [Unternehmen führen und wachsen](https://www.kmu-welt.de/unternehmertum/): Ratgeber für kleine und mittlere Unternehmen: Steuern und Buchhaltung, Personal, KI und Automatisierung, Krisenfrüherkennung und Restrukturierung.
+- [Steuern und Buchhaltung](https://www.kmu-welt.de/unternehmertum/steuern-buchhaltung/): Steuern für Selbstständige und KMU: Kleinunternehmerregelung (25.000/100.000 €), E-Rechnungspflicht ab 2027, Umsatzsteuer, Gewerbesteuer, Vorauszahlungen und Buchhaltung.
+- [Das erste Personal einstellen](https://www.kmu-welt.de/unternehmertum/personal-einstellen/): Mitarbeitende einstellen 2027: Mindestlohn 14,60 €, Minijob-Grenze 633 €, Midijob, Betriebsnummer, Sozialversicherung und Förderung durch die Agentur für Arbeit.
+- [KI und Automatisierung für KMU](https://www.kmu-welt.de/unternehmertum/ki-automatisierung/): Wo KI und Automatisierung in kleinen Unternehmen sofort Zeit sparen: Angebote, Rechnungen, Kundenservice, Buchhaltung, Marketing – plus Pflichten nach dem EU AI Act und Förderung.
+- [Krise erkennen, Restrukturierung einleiten](https://www.kmu-welt.de/unternehmertum/krise-restrukturierung/): Frühwarnsignale einer Unternehmenskrise, Pflichten der Geschäftsleitung nach StaRUG und InsO, und die Wege der Sanierung: außergerichtlich, Restrukturierungsplan, Eigenverwaltung.
+
+## Nachfolge
+- [Unternehmensnachfolge](https://www.kmu-welt.de/nachfolge/): Unternehmensnachfolge planen, finanzieren und umsetzen: Unternehmen kaufen statt gründen, Unternehmen verkaufen, Bewertung, Förderung und Checkliste.
+- [Unternehmen kaufen statt gründen](https://www.kmu-welt.de/nachfolge/unternehmen-kaufen/): Ein bestehendes Unternehmen übernehmen: Vorteile, Suche, Bewertung, Due Diligence, Asset oder Share Deal, Kaufpreisfinanzierung mit Förderung.
+- [Unternehmen verkaufen und übergeben](https://www.kmu-welt.de/nachfolge/unternehmen-verkaufen/): Unternehmen verkaufen oder übergeben: frühzeitige Vorbereitung, Unternehmenswert steigern, Käufer finden, Steuern (Freibetrag ab 55, ermäßigter Steuersatz).
+- [Nachfolge-Checkliste](https://www.kmu-welt.de/nachfolge/nachfolge-checkliste/): Die Checkliste zur Unternehmensnachfolge: Vorbereitung, Bewertung, Due Diligence, Verträge, Finanzierung, Übergabe – für beide Seiten.
+
+## Franchise
+- [Gründen mit Franchise](https://www.kmu-welt.de/franchise/): Franchise als Gründungsweg: Vorteile, Kosten, Gebühren, Auswahl eines seriösen Systems, Franchise-Businessplan und der Unterschied zur Lizenz.
+- [Franchise-Check: ein seriöses System erkennen](https://www.kmu-welt.de/franchise/franchise-check/): Zwölf Prüffragen für Franchise-Interessenten: Systemreife, Zahlen, Gebühren, Gebietsschutz, Vertrag, Aufklärungspflichten und Gespräche mit bestehenden Partnern.
+- [Der Franchise-Businessplan](https://www.kmu-welt.de/franchise/franchise-businessplan/): Was in einen Franchise-Businessplan gehört: Systemzahlen, Gebühren, Standortanalyse, persönliche Eignung und Finanzierung mit Förderkrediten.
+- [Franchise oder Lizenz?](https://www.kmu-welt.de/franchise/franchise-oder-lizenz/): Franchise oder Lizenz – was ist der Unterschied? Rechte, Pflichten, Gebühren, Unterstützung und für wen welches Modell passt.
+
+## Magazin
+- [Grundsicherungsgeld statt Bürgergeld: Was Gründer jetzt wissen müssen](https://www.kmu-welt.de/magazin/grundsicherungsgeld-gruender/): Seit 1. Juli 2026 gilt das Grundsicherungsgeld. Einstiegsgeld und Zuschüsse für Anschaffungen bleiben – die Anforderungen an das Gründungskonzept steigen.
+- [KfW-StartGeld: Jetzt bis zu 200.000 Euro für Gründer](https://www.kmu-welt.de/magazin/kfw-startgeld-200000/): Die KfW hat den Höchstbetrag im ERP-Gründerkredit StartGeld von 125.000 auf 200.000 Euro angehoben. Was das für Gründungen und Übernahmen bedeutet.
+- [BAFA-Beratungsförderung 2027: Antrag nur noch mit ELSTER oder BundID](https://www.kmu-welt.de/magazin/bafa-beratung-2027/): Die BAFA-Förderung von Unternehmensberatungen läuft weiter. Ab 2027 ändert sich die Anmeldung im Förderportal, das Informationsgespräch für junge Unternehmen entfällt.
+- [E-Rechnung: Ab 2027 Pflicht für Unternehmen über 800.000 Euro Umsatz](https://www.kmu-welt.de/magazin/e-rechnung-2027/): Ab 1. Januar 2027 müssen Unternehmen mit mehr als 800.000 Euro Vorjahresumsatz B2B-Rechnungen elektronisch ausstellen. Was jetzt zu tun ist.
+- [Mindestlohn 14,60 Euro und Minijob-Grenze 633 Euro ab Januar 2027](https://www.kmu-welt.de/magazin/mindestlohn-minijob-2027/): Zum 1. Januar 2027 steigt der Mindestlohn auf 14,60 Euro, die Minijob-Grenze auf 633 Euro. Was Arbeitgeber jetzt anpassen müssen.
+- [Degressive Abschreibung: Investitionsbooster bis Ende 2027 nutzen](https://www.kmu-welt.de/magazin/degressive-afa-2027/): Für bewegliche Wirtschaftsgüter, die bis 31. Dezember 2027 angeschafft werden, ist eine degressive Abschreibung von bis zu 30 Prozent möglich.
+
+## Programmatische Seiten
+- [Businessplan nach Branche](https://www.kmu-welt.de/businessplan/branchen/): 22 Branchen
+- [Fördermittel nach Bundesland](https://www.kmu-welt.de/foerdermittel/bundeslaender/): alle 16 Länder

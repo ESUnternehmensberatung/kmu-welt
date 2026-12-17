@@ -11,7 +11,7 @@ python3 build.py            # Produktions-Build nach public/
 python3 build.py --preview  # Vorschau mit relativen Links nach preview/
 ```
 
-`public/` kann direkt auf jedem statischen Hosting ausgeliefert werden (GitHub Pages, Netlify, Cloudflare Pages). Die Datei `CNAME` wird mit erzeugt.
+Bei jedem Push auf `main` baut GitHub Actions die Seite neu und veröffentlicht sie über GitHub Pages (`.github/workflows/pages.yml`). `public/` kann auch direkt auf jedem statischen Hosting ausgeliefert werden (GitHub Pages, Netlify, Cloudflare Pages). Die Datei `CNAME` wird mit erzeugt.
 
 ## Struktur
 

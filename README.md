@@ -29,7 +29,8 @@ Bei jedem Push auf `main` baut GitHub Actions die Seite neu und veröffentlicht 
 
 ```js
 window.KMU_CONFIG = {
-  leadEndpoint: '',   // URL eines Webhooks (z. B. CRM oder Automatisierung), empfängt POST JSON
+  jotformId: '…',     // Jotform-Formular (EU), nimmt Anfragen an und startet den Workflow
+  leadEndpoint: '',   // optional: Webhook (z. B. n8n, Make), empfängt POST JSON
   pdfDownload: true,  // Basis-PDF nach dem Absenden direkt erzeugen
   brand: 'KMU-Welt',
   site: 'kmu-welt.de'
@@ -38,8 +39,4 @@ window.KMU_CONFIG = {
 
 Das Formular sendet `typ`, `zeitpunkt`, `seite`, `herkunft` (UTM), `kontakt`, `einwilligung` sowie je nach Formular `foerdercheck` oder `businessplan` mit Kennzahlen.
 
-## Vor dem Livegang
-
-- Impressum und Datenschutzerklärung vervollständigen (`content/seiten/zz-*.md`)
-- Webhook in `assets/config.js` eintragen, Double-Opt-in im Empfangssystem einrichten
-- Schriften und jsPDF selbst hosten (DSGVO)
+Schriften (`assets/fonts/`) und jsPDF (`assets/vendor/`) werden lokal ausgeliefert, es gibt keine Verbindungen zu Drittanbietern außer beim Absenden einer Anfrage (Jotform, EU-Server).

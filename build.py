@@ -94,7 +94,9 @@ def md(text, cur):
         elif f.startswith('> '):
             out.append('<blockquote><p>' + inline(' '.join(l[2:] for l in lines), cur) + '</p></blockquote>')
         else:
-            out.append('<p>' + inline(' '.join(lines), cur) + '</p>')
+            # Zeile mit zwei Leerzeichen am Ende = Zeilenumbruch (z. B. Anschriften)
+            parts = [inline(l.rstrip(), cur) + ('<br>' if l.endswith('  ') and i < len(lines) - 1 else ' ') for i, l in enumerate(lines)]
+            out.append('<p>' + ''.join(parts).rstrip() + '</p>')
     # h2 direkt nach Absatz ohne Leerzeile? nicht vorgesehen
     return '\n'.join(out)
 
@@ -194,8 +196,7 @@ def head(title, desc, cur, extra_ld=None, canonical=None, noindex=False):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(can)}">
 <meta name="theme-color" content="#1a0f1f">
 <link rel="icon" href="{L('/assets/logo.svg')}" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="{L('/assets/fonts.css')}" rel="stylesheet">
 <link rel="stylesheet" href="{L('/assets/site.css')}">
 <script type="application/ld+json">{json.dumps(ld if len(ld) > 1 else ld[0], ensure_ascii=False)}</script>
 </head>

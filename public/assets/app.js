@@ -1,6 +1,7 @@
 /* KMU-Welt – Werkzeuge: Fördermittel-Check, Businessplan-Generator, Lead-Dialog, PDF */
 {
-const CFG = Object.assign({leadEndpoint:'',pdfDownload:true,brand:'KMU-Welt',site:'kmu-welt.de',home:'/'}, window.KMU_CONFIG||{});
+const ASSET=((document.currentScript&&document.currentScript.src)||'').replace(/app\.js.*$/,'');
+const CFG = Object.assign({jotformId:'',leadEndpoint:'',pdfDownload:true,brand:'KMU-Welt',site:'kmu-welt.de',home:'/'}, window.KMU_CONFIG||{});
 const P = window.KMU_PROGRAMME||[], LAND = window.KMU_LAENDER||[];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -182,30 +183,56 @@ if(dlg){
       herkunft:Object.assign({referrer:document.referrer||''},store.get('kw_utm')||{}),
       kontakt:{vorname:$('#l_vn').value.trim(),nachname:$('#l_nn').value.trim(),email:$('#l_em').value.trim(),telefon:$('#l_tel').value.trim(),
         status:$('#l_st').value,zeitraum:$('#l_zr').value,thema:$('#l_thema')?$('#l_thema').value:'',nachricht:$('#l_msg')?$('#l_msg').value.trim():''},
-      einwilligung:{datenschutz:$('#l_ds').checked,rueckruf_profi:$('#l_pro').checked,newsletter:$('#l_nl').checked},
+      einwilligung:{datenschutz:$('#l_ds').checked,rueckruf_profi:$('#l_pro').checked,newsletter:!!($('#l_nl')&&$('#l_nl').checked)},
       foerdercheck:{situation:sel.st,vorhaben:sel.vh,kapital:sel.kb,bundesland:$('#bl')?$('#bl').value:'',treffer:match().map(p=>p.id)},
       businessplan:hasGen?Object.assign(Object.fromEntries(IDS.map(i=>[i,v(i)])),{kennzahlen:{kapitalbedarf:Math.round(c.need),finanzierungsluecke:Math.round(c.gap),breakeven_monat:c.be,liquiditaetsreserve:Math.round(c.reserve),anlaufverluste:Math.round(c.liq),jahre:c.yr.map(y=>({umsatz:Math.round(y.rev),ergebnis:Math.round(y.res)}))}}):null
     };
+    let pdf=false;
+    if(mode==='bp'&&hasGen&&CFG.pdfDownload){try{await makePdf(payload,c);pdf=true}catch(err){pdf=false}}
     let sent=false;
+    if(CFG.jotformId){
+      try{await sendJotform(payload);sent=true}catch(err){sent=false}
+    }
     if(CFG.leadEndpoint){
       try{const r=await fetch(CFG.leadEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});sent=r.ok}catch(err){sent=false}
     }
-    let pdf=false;
-    if(mode==='bp'&&hasGen&&CFG.pdfDownload){try{await makePdf(payload,c);pdf=true}catch(err){pdf=false}}
     btn.disabled=false;btn.textContent=TXT[mode][2];
     $('#l_form').hidden=true;$('#l_done').hidden=false;
     $('#l_dt').textContent=mode==='bp'
       ?(pdf?'Dein Businessplan wurde als PDF heruntergeladen. ':'Der Download wurde vom Browser blockiert. ')+(sent?'Eine Kopie und die nächsten Schritte kommen per E-Mail.':'')
       :(sent?'Danke, deine Anfrage ist bei uns angekommen. Wir melden uns innerhalb eines Werktags.':'');
-    if(!sent)$('#l_dt').textContent+=CFG.leadEndpoint?' Die Übertragung ist fehlgeschlagen – bitte versuche es später erneut.':' Hinweis: In dieser Vorschau ist noch kein Empfänger für Anfragen hinterlegt.';
+    if(!sent)$('#l_dt').textContent+=(CFG.jotformId||CFG.leadEndpoint)?' Die Übertragung ist fehlgeschlagen – bitte versuche es später erneut.':' Hinweis: In dieser Vorschau ist noch kein Empfänger für Anfragen hinterlegt.';
   });
+}
+
+/* ---------- Übertragung an Jotform (EU) ---------- */
+const TYP={bp:'Businessplan-PDF',fc:'Fördermittel-Kurzbericht',pro:'Profi-Businessplan',kontakt:'Kontakt'};
+const eurJ=n=>(Math.round(n)||0).toLocaleString('de-DE')+' €';
+function sendJotform(p){
+  const id=CFG.jotformId,k=p.kontakt,b=p.businessplan,kz=b&&b.kennzahlen;
+  const progs=(p.foerdercheck.treffer||[]).map(t=>{const x=(window.KMU_PROGRAMME||[]).find(q=>q.id===t);return x?'- '+x.n+' ('+x.a+')':'- '+t}).join('\n');
+  const f={
+    2:TYP[p.typ]||p.typ,3:k.vorname,4:k.nachname,5:k.email,6:k.telefon,7:k.status,8:k.zeitraum,9:k.thema,10:k.nachricht,
+    11:p.einwilligung.datenschutz?'ja, '+new Date(p.zeitpunkt).toLocaleString('de-DE'):'nein',
+    12:(p.einwilligung.rueckruf_profi||p.typ==='pro')?'ja':'nein',13:p.einwilligung.newsletter?'ja':'nein',
+    14:b?[b.name,b.idee].filter(Boolean).join(' – '):'',
+    15:kz?eurJ(kz.kapitalbedarf):'',16:kz?eurJ(kz.finanzierungsluecke):'',
+    17:kz?(kz.breakeven_monat?'Monat '+kz.breakeven_monat:'nicht innerhalb von 36 Monaten'):'',
+    18:kz&&kz.jahre[2]?eurJ(kz.jahre[2].ergebnis):'',
+    19:progs,20:b?JSON.stringify(b,null,1):JSON.stringify(p.foerdercheck),21:p.seite,
+    22:Object.entries(p.herkunft||{}).filter(e=>e[1]).map(e=>e[0]+'='+e[1]).join('; ')
+  };
+  const N={2:'textbox0',3:'textbox1',4:'textbox2',5:'email3',6:'textbox4',7:'textbox5',8:'textbox6',9:'textbox7',10:'textarea8',11:'textbox9',12:'textbox10',13:'textbox11',14:'textbox12',15:'textbox13',16:'textbox14',17:'textbox15',18:'textbox16',19:'textarea17',20:'textarea18',21:'textbox19',22:'textbox20'};
+  const body=new URLSearchParams({formID:id,simple_spc:id+'-'+id,website:'',submitSource:'form'});
+  for(const q in N)body.append('q'+q+'_q'+q+'_'+N[q],f[q]==null?'':String(f[q]));
+  return fetch('https://eu-submit.jotform.com/submit/'+id,{method:'POST',mode:'no-cors',body});
 }
 
 /* ---------- PDF (Basis-Version) ---------- */
 function loadJsPdf(){
   return new Promise((ok,no)=>{
     if(window.jspdf)return ok(window.jspdf);
-    const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    const s=document.createElement('script');s.src=ASSET+'vendor/jspdf.umd.min.js';
     s.onload=()=>ok(window.jspdf);s.onerror=no;document.head.appendChild(s);
   });
 }
@@ -266,8 +293,12 @@ async function makePdf(pl,c){
   let yy=84;up.forEach(t=>{d.setTextColor(...rose);d.text('•',M,yy);d.setTextColor(230,220,236);const ls=d.splitTextToSize(t,TW-8);d.text(ls,M+6,yy);yy+=ls.length*6+4});
   d.setFontSize(12);d.setTextColor(255,255,255);d.text(d.splitTextToSize(`Antworte einfach auf die E-Mail zu diesem Plan oder fordere den Profi-Businessplan auf ${CFG.site} an.`,TW),M,yy+10);
   foot();
-  const fn='Businessplan-'+(v('name')||'Entwurf').replace(/[\\/:*?"<>|\s]+/g,'-')+'-Basis.pdf';
-  d.save(fn);
+  const ascii=t=>t.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const fn='Businessplan-'+(ascii(v('name')||'Entwurf').replace(/[^A-Za-z0-9-]+/g,'-').replace(/^-+|-+$/g,'')||'Entwurf')+'-Basis.pdf';
+  // eigener Download-Link im (nicht inerten) Dialog, damit der Dateiname erhalten bleibt
+  const url=URL.createObjectURL(d.output('blob'));const a=document.createElement('a');
+  a.href=url;a.download=fn;a.hidden=true;(document.querySelector('dialog[open]')||document.body).appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},60000);
 }
 
 renderF();renderP();

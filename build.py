@@ -21,6 +21,7 @@ BRANCH = json.loads((ROOT/'data/branchen.json').read_text(encoding='utf-8'))
 e = lambda s: html.escape(str(s), quote=True)
 
 # ---------------------------------------------------------------- Links
+ABS = False  # nur fuer 404.html: absolute Pfade, da sie unter beliebigen URLs ausgeliefert wird
 def rel(target, cur):
     """target: '/a/b/' oder '/a/b/#x' ; cur: Pfad der aktuellen Seite '/x/'"""
     if target.startswith(('http', 'mailto:', 'tel:', '#')):
@@ -28,8 +29,14 @@ def rel(target, cur):
     frag = ''
     if '#' in target:
         target, frag = target.split('#', 1); frag = '#' + frag
-    if not PREVIEW:
+    if ABS:
         return target + frag
+    if not PREVIEW:
+        # relative, saubere Links: funktionieren unter eigener Domain und unter Unterpfaden
+        r = posixpath.relpath(target or '/', cur or '/')
+        if target.endswith('/') or target == '':
+            r = './' if r == '.' else r + '/'
+        return r + frag
     if target.endswith('/') or target == '':
         t = (target or '/') + 'index.html'
     else:
@@ -201,9 +208,12 @@ def tail(cur, tools=False):
         slim = [{k: p[k] for k in p} for p in PROG]
         data = f'<script>window.KMU_PROGRAMME={json.dumps(slim, ensure_ascii=False)};window.KMU_LAENDER={json.dumps([{k: l[k] for k in ("id","n","inst","url","slug")} for l in LAND], ensure_ascii=False)};</script>'
     linkfn = ''
+    if not PREVIEW and not ABS:
+        base = rel('/', cur)
+        linkfn = f"<script>window.KMU_LINK=function(p){{return '{base}'+p.replace(/^\\//,'')}}</script>"
     if PREVIEW:
         linkfn = f"<script>window.KMU_LINK=function(p){{return '{rel('/', cur)[:-10]}'+p.replace(/^\\//,'')+'index.html'}}</script>"
-    return f'''{LEAD}
+    return f'''{LEAD.replace('href="/datenschutz/"', 'href="' + L('/datenschutz/') + '"')}
 <div id="toast" role="status"></div>
 {data}{linkfn}
 <script src="{L('/assets/config.js')}"></script>
@@ -454,6 +464,7 @@ for sp, name in SECTIONS:
     llms.append('')
 llms.append('## Programmatische Seiten'); llms.append(f'- [Businessplan nach Branche]({SITE}/businessplan/branchen/): {len(BRANCH)} Branchen'); llms.append(f'- [Fördermittel nach Bundesland]({SITE}/foerdermittel/bundeslaender/): alle 16 Länder')
 (OUT/'llms.txt').write_text('\n'.join(llms) + '\n', encoding='utf-8')
+if not PREVIEW: ABS = True
 (OUT/'404.html').write_text(head('Seite nicht gefunden | ' + BRAND, 'Diese Seite gibt es nicht.', '/404/', noindex=True) + header('/404/') + f'<main class="band"><div class="in"><h1>Diese Seite gibt es nicht (mehr)</h1><p class="lead">Vielleicht hilft dir einer dieser Einstiege weiter.</p><p><a class="btn" href="/">Zur Startseite</a> <a class="btn g" href="/foerdermittel/check/">Fördermittel-Check</a></p></div></main>' + footer('/404/') + tail('/404/'), encoding='utf-8')
 if not PREVIEW: (OUT/'CNAME').write_text('www.kmu-welt.de\n', encoding='utf-8')
 n = len(list(OUT.rglob('index.html')))

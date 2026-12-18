@@ -240,7 +240,7 @@ async function makePdf(pl,c){
   const {jsPDF}=await loadJsPdf();
   const d=new jsPDF({unit:'mm',format:'a4'});
   const W=210,M=20,TW=W-2*M;let y=0;
-  const plum=[26,15,31],rose=[255,143,163],dusk=[143,122,168],grey=[110,100,118];
+  const plum=[36,21,44],rose=[255,143,163],accent=[181,71,106],dusk=[143,122,168],grey=[110,100,118],paper=[250,247,251],line=[228,217,234],mut=[92,77,102];
   const foot=()=>{d.setFontSize(8);d.setTextColor(...grey);d.text(`Basis-Version · erstellt mit ${CFG.site} · ${new Date().toLocaleDateString('de-DE')}`,M,288);d.text('Seite '+d.getNumberOfPages(),W-M,288,{align:'right'})};
   const np=()=>{foot();d.addPage();y=22};
   const need=h=>{if(y+h>275)np()};
@@ -248,17 +248,17 @@ async function makePdf(pl,c){
   const p=t=>{d.setFont('helvetica','normal');d.setFontSize(10.5);d.setTextColor(40,30,46);d.splitTextToSize(t,TW).forEach(l=>{need(6);d.text(l,M,y);y+=5.2});y+=2};
   const hint=t=>{d.setFont('helvetica','italic');d.setFontSize(9.5);d.setTextColor(...grey);d.splitTextToSize(t,TW).forEach(l=>{need(5);d.text(l,M,y);y+=4.6});y+=2};
   /* Deckblatt */
-  d.setFillColor(...plum);d.rect(0,0,W,297,'F');
-  d.setTextColor(...rose);d.setFont('helvetica','bold');d.setFontSize(11);d.text('BUSINESSPLAN · BASIS-VERSION',M,40);
-  d.setTextColor(255,255,255);d.setFontSize(30);d.text(d.splitTextToSize(v('name')||'Mein Vorhaben',TW),M,62);
-  d.setFont('helvetica','normal');d.setFontSize(12);d.setTextColor(220,210,228);
+  d.setFillColor(...paper);d.rect(0,0,W,297,'F');d.setFillColor(...rose);d.rect(0,0,W,4,'F');
+  d.setTextColor(...accent);d.setFont('helvetica','bold');d.setFontSize(11);d.text('BUSINESSPLAN · BASIS-VERSION',M,40);
+  d.setTextColor(...plum);d.setFontSize(30);d.text(d.splitTextToSize(v('name')||'Mein Vorhaben',TW),M,62);
+  d.setFont('helvetica','normal');d.setFontSize(12);d.setTextColor(...mut);
   d.text(d.splitTextToSize(v('idee'),TW),M,90);
   const kp=[['Kapitalbedarf',eur(c.need)],['Finanzierungslücke',eur(c.gap)],['Break-even',c.be?'Monat '+c.be:'> 36 Monate'],['Ergebnis Jahr 3',eur(c.yr[2].res)]];
-  kp.forEach((k,i)=>{const x=M+(i%2)*(TW/2),yy=130+Math.floor(i/2)*30;d.setFillColor(44,28,54);d.roundedRect(x,yy,TW/2-4,24,3,3,'F');d.setFontSize(9);d.setTextColor(200,185,210);d.text(k[0],x+5,yy+8);d.setFontSize(16);d.setTextColor(...rose);d.text(k[1],x+5,yy+18)});
-  d.setFontSize(11);d.setTextColor(220,210,228);
+  kp.forEach((k,i)=>{const x=M+(i%2)*(TW/2),yy=130+Math.floor(i/2)*30;d.setFillColor(255,255,255);d.setDrawColor(...line);d.setLineWidth(.3);d.roundedRect(x,yy,TW/2-4,24,3,3,'FD');d.setFontSize(9);d.setTextColor(...mut);d.text(k[0],x+5,yy+8);d.setFontSize(16);d.setTextColor(...accent);d.text(k[1],x+5,yy+18)});
+  d.setFontSize(11);d.setTextColor(...mut);
   d.text(`${v('rf')} · ${v('ort')}`,M,210);
   d.text(`Erstellt für ${pl.kontakt.vorname} ${pl.kontakt.nachname} am ${new Date().toLocaleDateString('de-DE')}`,M,218);
-  d.setFontSize(9);d.setTextColor(170,155,180);d.text(d.splitTextToSize('Diese Basis-Version beruht auf deinen eigenen Annahmen und ersetzt keine Prüfung durch Bank, Förderinstitut oder fachkundige Stelle.',TW),M,270);
+  d.setFontSize(9);d.setTextColor(...grey);d.text(d.splitTextToSize('Diese Basis-Version beruht auf deinen eigenen Annahmen und ersetzt keine Prüfung durch Bank, Förderinstitut oder fachkundige Stelle.',TW),M,270);
   d.addPage();y=22;
   /* Inhalte */
   h2('1. Zusammenfassung');
@@ -285,13 +285,13 @@ async function makePdf(pl,c){
   hint('Orientierung, keine Förderzusage. Konditionen vor jedem Antrag beim Träger prüfen. Viele Programme müssen vor dem ersten Vertrag beantragt werden.');
   /* Upgrade-Seite */
   np();
-  d.setFillColor(...plum);d.rect(0,0,W,297,'F');
-  d.setTextColor(...rose);d.setFont('helvetica','bold');d.setFontSize(11);d.text('NÄCHSTER SCHRITT',M,40);
-  d.setTextColor(255,255,255);d.setFontSize(24);d.text(d.splitTextToSize('Vom Basis-Entwurf zum bankfertigen Businessplan',TW),M,56);
-  d.setFont('helvetica','normal');d.setFontSize(11.5);d.setTextColor(220,210,228);
+  d.setFillColor(...paper);d.rect(0,0,W,297,'F');d.setFillColor(...rose);d.rect(0,0,W,4,'F');
+  d.setTextColor(...accent);d.setFont('helvetica','bold');d.setFontSize(11);d.text('NÄCHSTER SCHRITT',M,40);
+  d.setTextColor(...plum);d.setFontSize(24);d.text(d.splitTextToSize('Vom Basis-Entwurf zum bankfertigen Businessplan',TW),M,56);
+  d.setFont('helvetica','normal');d.setFontSize(11.5);d.setTextColor(...mut);
   const up=['Markt- und Wettbewerbsanalyse mit Quellen für deinen Standort','Förderstrategie mit Ampel: welche Programme aktiv sind, welche du kombinieren kannst und in welcher Reihenfolge du sie beantragst','Rentabilitäts-, Liquiditäts- und Kapitalbedarfsplan, monatlich über 36 Monate','Prüfung durch Berater vor dem Termin bei Bank, Förderinstitut oder fachkundiger Stelle','Gestaltetes Dokument als Word und PDF'];
-  let yy=84;up.forEach(t=>{d.setTextColor(...rose);d.text('•',M,yy);d.setTextColor(230,220,236);const ls=d.splitTextToSize(t,TW-8);d.text(ls,M+6,yy);yy+=ls.length*6+4});
-  d.setFontSize(12);d.setTextColor(255,255,255);d.text(d.splitTextToSize(`Antworte einfach auf die E-Mail zu diesem Plan oder fordere den Profi-Businessplan auf ${CFG.site} an.`,TW),M,yy+10);
+  let yy=84;up.forEach(t=>{d.setTextColor(...accent);d.text('•',M,yy);d.setTextColor(...plum);const ls=d.splitTextToSize(t,TW-8);d.text(ls,M+6,yy);yy+=ls.length*6+4});
+  d.setFontSize(12);d.setTextColor(...accent);d.text(d.splitTextToSize(`Antworte einfach auf die E-Mail zu diesem Plan oder fordere den Profi-Businessplan auf ${CFG.site} an.`,TW),M,yy+10);
   foot();
   const ascii=t=>t.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const fn='Businessplan-'+(ascii(v('name')||'Entwurf').replace(/[^A-Za-z0-9-]+/g,'-').replace(/^-+|-+$/g,'')||'Entwurf')+'-Basis.pdf';

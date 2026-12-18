@@ -181,7 +181,7 @@ def head(title, desc, cur, extra_ld=None, canonical=None, noindex=False):
     if extra_ld: ld += extra_ld
     search = ''
     if PREVIEW:
-        search = '<meta name="claude:search" content="Website-Vorschau von KMU-Welt: Gründerportal mit Businessplan-Generator, Fördermittel-Check, Lead-Formular und Ratgeberseiten zu Gründung, Finanzierung, Fördermitteln, Nachfolge und Franchise. Dunkles Pflaumen-Design mit rosa Akzent.">'
+        search = '<meta name="claude:search" content="Website-Vorschau von KMU-Welt: Gründerportal mit Businessplan-Generator, Fördermittel-Check, Lead-Formular und Ratgeberseiten zu Gründung, Finanzierung, Fördermitteln, Nachfolge und Franchise. Helles Design in Papierweiß und Pflaume mit Altrosa-Akzenten.">'
     return f'''<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -194,7 +194,7 @@ def head(title, desc, cur, extra_ld=None, canonical=None, noindex=False):
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(can)}">
-<meta name="theme-color" content="#1a0f1f">
+<meta name="theme-color" content="#faf7fb">
 <link rel="icon" href="{L('/assets/logo.svg')}" type="image/svg+xml">
 <link href="{L('/assets/fonts.css')}" rel="stylesheet">
 <link rel="stylesheet" href="{L('/assets/site.css')}">

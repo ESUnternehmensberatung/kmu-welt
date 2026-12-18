@@ -20,7 +20,7 @@ Im Kamp 7, 21376 Eyendorf
 Alter Wall 32, 20457 Hamburg  
 [kontakt@prospero.hamburg](mailto:kontakt@prospero.hamburg)
 
-Erster Ansprechpartner für Anfragen über KMU-Welt ist Schmal Unternehmensberatung. Für Anliegen zum Datenschutz erreichst du unseren Datenschutzbeauftragten unter [kontakt@srcg.de](mailto:kontakt@srcg.de).
+Erster Ansprechpartner für Anfragen über KMU-Welt ist Schmal Unternehmensberatung, erreichbar unter [info@kmu-welt.de](mailto:info@kmu-welt.de). Für Anliegen zum Datenschutz erreichst du unseren Datenschutzbeauftragten unter [kontakt@srcg.de](mailto:kontakt@srcg.de).
 
 ## Zuständige Aufsichtsbehörden
 

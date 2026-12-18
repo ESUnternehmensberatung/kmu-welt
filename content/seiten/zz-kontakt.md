@@ -8,6 +8,8 @@ updated: 2026-12-17
 ---
 Du hast eine Frage zu deinem Businessplan, zu Fördermitteln oder zur Finanzierung? Oder du willst wissen, ob ein Profi-Businessplan oder eine geförderte Beratung für dich sinnvoll ist? Schreib uns – wir melden uns innerhalb eines Werktags.
 
+Am schnellsten geht es über das Formular. Du kannst uns aber auch direkt schreiben: [info@kmu-welt.de](mailto:info@kmu-welt.de)
+
 <p><button class="btn big" type="button" data-lead="kontakt">Erstgespräch anfragen</button> <button class="btn g big" type="button" data-lead="pro">Profi-Businessplan anfragen</button></p>
 
 ## Wobei wir helfen

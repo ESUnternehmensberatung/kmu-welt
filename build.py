@@ -170,6 +170,7 @@ def footer(cur):
         cols.append(f'<div><h3><a href="{L(sp)}" style="padding:0;color:var(--ink)">{e(name)}</a></h3>' + ''.join(f'<a href="{L(k["path"])}">{e(k.get("menu", k["title"]))}</a>' for k in ks) + '</div>')
     return f'''<footer class="foot band"><div class="in">
 <div class="cols"><div><a class="logo" href="{L('/')}">{logo_svg()}{BRAND}</a><p class="small" style="margin-top:12px">Das unabhängige Portal für Gründung, Businessplan, Fördermittel und Wachstum kleiner und mittlerer Unternehmen in Deutschland. Alle Ratgeber werden regelmäßig gegen die Primärquellen der Förderträger geprüft.</p>
+<p class="small" style="margin-top:8px">E-Mail: <a href="mailto:info@kmu-welt.de" style="display:inline;padding:0;color:var(--accent)">info@kmu-welt.de</a></p>
 <p class="small"><a href="{L('/ueber-uns/')}" style="display:inline;color:var(--mut)">Über uns</a> · <a href="{L('/kontakt/')}" style="display:inline;color:var(--mut)">Kontakt</a> · <a href="{L('/impressum/')}" style="display:inline;color:var(--mut)">Impressum</a> · <a href="{L('/datenschutz/')}" style="display:inline;color:var(--mut)">Datenschutz</a> · <a href="#" data-consent style="display:inline;color:var(--mut)">Cookie-Einstellungen</a></p></div>
 {''.join(cols[:5])}</div></div></footer>'''
 

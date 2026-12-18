@@ -10,6 +10,8 @@ updated: 2026-12-17
 
 KMU-Welt ist ein Angebot von:
 
+Kontakt zu KMU-Welt: [info@kmu-welt.de](mailto:info@kmu-welt.de)
+
 **Schmal Unternehmensberatung**  
 Eduard Schmal  
 Im Kamp 7  

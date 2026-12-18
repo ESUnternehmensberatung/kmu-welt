@@ -1,6 +1,6 @@
 # KMU-Welt
 
-Statische Website für www.kmu-welt.de: Businessplan-Generator mit 36-Monats-Finanzplan, Fördermittel-Check, Ratgeber, Branchen- und Bundesland-Seiten.
+Statische Website für kmu-welt.de: Businessplan-Generator mit 36-Monats-Finanzplan, Fördermittel-Check, Ratgeber, Branchen- und Bundesland-Seiten.
 
 ## Build
 

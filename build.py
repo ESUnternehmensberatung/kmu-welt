@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 PREVIEW = '--preview' in sys.argv
 OUT = ROOT / ('preview' if PREVIEW else 'public')
-SITE = 'https://www.kmu-welt.de'
+SITE = 'https://kmu-welt.de'
 BRAND = 'KMU-Welt'
 TODAY = datetime.date.today().isoformat()
 
@@ -467,6 +467,6 @@ llms.append('## Programmatische Seiten'); llms.append(f'- [Businessplan nach Bra
 (OUT/'llms.txt').write_text('\n'.join(llms) + '\n', encoding='utf-8')
 if not PREVIEW: ABS = True
 (OUT/'404.html').write_text(head('Seite nicht gefunden | ' + BRAND, 'Diese Seite gibt es nicht.', '/404/', noindex=True) + header('/404/') + f'<main class="band"><div class="in"><h1>Diese Seite gibt es nicht (mehr)</h1><p class="lead">Vielleicht hilft dir einer dieser Einstiege weiter.</p><p><a class="btn" href="/">Zur Startseite</a> <a class="btn g" href="/foerdermittel/check/">Fördermittel-Check</a></p></div></main>' + footer('/404/') + tail('/404/'), encoding='utf-8')
-if not PREVIEW: (OUT/'CNAME').write_text('www.kmu-welt.de\n', encoding='utf-8')
+if not PREVIEW: (OUT/'CNAME').write_text('kmu-welt.de\n', encoding='utf-8')
 n = len(list(OUT.rglob('index.html')))
 print(f'{n} Seiten nach {OUT.relative_to(ROOT)}/ geschrieben')

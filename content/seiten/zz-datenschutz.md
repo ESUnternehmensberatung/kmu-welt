@@ -46,6 +46,10 @@ Beim ersten Besuch fragen wir dich in einem Hinweisfenster, ob wir die Nutzung d
 
 Rechtsgrundlage für das Speichern und Auslesen von Informationen auf deinem Gerät ist deine Einwilligung (§ 25 Abs. 1 TDDDG), für die anschließende Verarbeitung ebenfalls deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Wir nutzen den Einwilligungsmodus von Google (Consent Mode v2): Google erhält die Information, welche Kategorien du erlaubt hast.
 
+### Google Tag Manager
+
+Um Google Analytics und Google Ads einzubinden, nutzen wir den Google Tag Manager der Google Ireland Limited. Der Tag Manager selbst setzt keine Cookies und wertet keine Daten aus; er lädt die unten beschriebenen Dienste. Er wird erst geladen, nachdem du „Statistik“ oder „Marketing“ erlaubt hast. Dabei wird deine IP-Adresse technisch bedingt an Google übermittelt.
+
 ### Statistik: Google Analytics 4
 
 Wenn du „Statistik“ erlaubst, nutzen wir Google Analytics 4 der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google“). Google Analytics setzt Cookies (z. B. `_ga`, `_ga_*`, Speicherdauer bis zu 14 Monate) und erfasst, welche Seiten du aufrufst, wie du die Werkzeuge nutzt (z. B. Start des Fördermittel-Checks oder des Businessplan-Generators, Öffnen und Absenden des Anfrageformulars, Download des PDFs), die ungefähre Herkunft (Land, Region), Gerätetyp, Browser und die Seite, von der du kamst. IP-Adressen werden von Google Analytics 4 nicht gespeichert. Namen, E-Mail-Adressen oder die Zahlen aus deinem Businessplan übermitteln wir nicht an Google; bei einer Anfrage übertragen wir lediglich die Art der Anfrage, eine grobe Größenklasse des Kapitalbedarfs und das gewählte Bundesland. Die Daten werden nach 14 Monaten gelöscht.

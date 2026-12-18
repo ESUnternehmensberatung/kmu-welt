@@ -5,7 +5,9 @@
 window.KMU_CONFIG = {
   jotformId: '263503948360056',
   leadEndpoint: '',
-  // Messung, nur nach Einwilligung im Banner. Leer lassen = kein Banner, keine Messung.
+  // Messung, nur nach Einwilligung im Banner. Alles leer = kein Banner, keine Messung.
+  // Ist gtmId gesetzt, bleiben gaId/adsId leer (sonst doppelte Messung).
+  gtmId: 'GTM-WL266HL9', // Google Tag Manager; GA4 und Ads werden im Container eingerichtet
   gaId: '',          // Google Analytics 4, Mess-ID „G-XXXXXXX“
   adsId: '',         // Google Ads, „AW-XXXXXXXXX“
   adsLeadLabel: '',  // Conversion-Label für Anfragen (generate_lead)

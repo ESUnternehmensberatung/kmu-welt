@@ -1,11 +1,13 @@
-/* Einwilligung und Messung (Google Analytics 4, Google Ads)
+/* Einwilligung und Messung (Google Tag Manager oder direkt Google Analytics 4 / Google Ads)
+   - Mit gtmId wird nur der Tag Manager geladen; GA4 und Ads werden dann dort konfiguriert.
+     Ereignisse gehen als dataLayer-Events ({event:'generate_lead', ...}) an den Container.
    - Ohne Einwilligung wird nichts von Google geladen (Consent Mode v2, Basis-Implementierung).
    - Auswahl liegt im lokalen Speicher (kw_consent) und kann über „Cookie-Einstellungen“ geändert werden.
    - window.kwTrack(name, params) sendet Ereignisse nur, wenn Statistik erlaubt ist. */
 (function(){
-  const C = Object.assign({gaId:'', adsId:'', adsLeadLabel:'', adsPdfLabel:''}, window.KMU_CONFIG||{});
+  const C = Object.assign({gtmId:'', gaId:'', adsId:'', adsLeadLabel:'', adsPdfLabel:''}, window.KMU_CONFIG||{});
   const KEY='kw_consent', VER=1;
-  const active = !!(C.gaId || C.adsId);
+  const active = !!(C.gtmId || C.gaId || C.adsId);
   let state=null; try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(state&&state.v!==VER)state=null;
   window.dataLayer=window.dataLayer||[];
@@ -16,6 +18,12 @@
     const g=v=>v?'granted':'denied';
     gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
     gtag('consent','update',{analytics_storage:g(s.stat),ad_storage:g(s.mkt),ad_user_data:g(s.mkt),ad_personalization:g(s.mkt)});
+    dataLayer.push({event:'kw_consent_update',consent_statistik:!!s.stat,consent_marketing:!!s.mkt});
+    if(!loaded&&(s.stat||s.mkt)&&C.gtmId){
+      loaded=true;
+      dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+      const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(C.gtmId);document.head.appendChild(sc);
+    }
     if(!loaded&&(s.stat||s.mkt)&&active){
       loaded=true;
       const id=C.gaId||C.adsId;const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(sc);
@@ -26,6 +34,7 @@
   }
   window.kwTrack=function(name,params){
     if(!active||!state)return;
+    if(C.gtmId){if(state.stat||state.mkt)dataLayer.push(Object.assign({event:name,value:undefined,lead_type:undefined,kapitalbedarf_klasse:undefined,bundesland:undefined,profi_gewuenscht:undefined,currency:undefined},params||{}));return}
     if(state.stat&&C.gaId)gtag('event',name,params||{});
     if(state.mkt&&C.adsId){
       const lbl=name==='generate_lead'?C.adsLeadLabel:name==='file_download'?C.adsPdfLabel:'';

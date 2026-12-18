@@ -64,6 +64,7 @@ def parse(path):
 def inline(t, cur):
     t = e(t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+    t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
     def lk(m):
         url = html.unescape(m.group(2))
         ext = ' rel="noopener"' if url.startswith('http') else ''
@@ -169,7 +170,7 @@ def footer(cur):
         cols.append(f'<div><h3><a href="{L(sp)}" style="padding:0;color:var(--ink)">{e(name)}</a></h3>' + ''.join(f'<a href="{L(k["path"])}">{e(k.get("menu", k["title"]))}</a>' for k in ks) + '</div>')
     return f'''<footer class="foot band"><div class="in">
 <div class="cols"><div><a class="logo" href="{L('/')}">{logo_svg()}{BRAND}</a><p class="small" style="margin-top:12px">Das unabhängige Portal für Gründung, Businessplan, Fördermittel und Wachstum kleiner und mittlerer Unternehmen in Deutschland. Alle Ratgeber werden regelmäßig gegen die Primärquellen der Förderträger geprüft.</p>
-<p class="small"><a href="{L('/ueber-uns/')}" style="display:inline;color:var(--mut)">Über uns</a> · <a href="{L('/kontakt/')}" style="display:inline;color:var(--mut)">Kontakt</a> · <a href="{L('/impressum/')}" style="display:inline;color:var(--mut)">Impressum</a> · <a href="{L('/datenschutz/')}" style="display:inline;color:var(--mut)">Datenschutz</a></p></div>
+<p class="small"><a href="{L('/ueber-uns/')}" style="display:inline;color:var(--mut)">Über uns</a> · <a href="{L('/kontakt/')}" style="display:inline;color:var(--mut)">Kontakt</a> · <a href="{L('/impressum/')}" style="display:inline;color:var(--mut)">Impressum</a> · <a href="{L('/datenschutz/')}" style="display:inline;color:var(--mut)">Datenschutz</a> · <a href="#" data-consent style="display:inline;color:var(--mut)">Cookie-Einstellungen</a></p></div>
 {''.join(cols[:5])}</div></div></footer>'''
 
 LEAD = (ROOT/'content/partials/lead.html').read_text(encoding='utf-8')
@@ -218,6 +219,7 @@ def tail(cur, tools=False):
 <div id="toast" role="status"></div>
 {data}{linkfn}
 <script src="{L('/assets/config.js')}"></script>
+<script src="{L('/assets/consent.js')}"></script>
 <script src="{L('/assets/app.js')}"></script>
 </body></html>'''
 

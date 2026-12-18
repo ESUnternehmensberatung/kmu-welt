@@ -194,3 +194,15 @@ dialog#lead::backdrop{background:rgb(36 21 44/.45)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
 @media print{header.top,footer.foot,.side,dialog{display:none}body{background:#fff;color:#000}}
 @media(min-width:1241px){.bar{padding-inline:max(3vw,16px);gap:12px;max-width:1440px}.menu>li>a{font-size:14px;padding:12px 8px}.cta-top{padding:10px 16px;font-size:14px;min-height:40px}}
+/* Einwilligungs-Banner */
+.cbox{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:flex;justify-content:center;pointer-events:none}
+.cin{pointer-events:auto;width:min(720px,100%);background:var(--p1);border:1px solid var(--ln2);border-radius:18px;box-shadow:0 20px 50px rgb(36 21 44/.18);padding:20px 22px;max-height:calc(100vh - 32px);overflow:auto}
+.cin h2{font-size:20px;font-weight:500;margin-bottom:6px}
+.cin p{font-size:15px;color:var(--mut);margin-bottom:12px;max-width:none}
+.copts{display:grid;gap:8px;margin-bottom:12px}
+.copts .cb{font-size:14px}
+.cbtn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cbtn .btn{min-height:44px}
+@media(max-width:620px){.cbtn .btn{flex:1 1 100%}}
+@media print{.cbox{display:none}}
+code{font:.92em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--p2);padding:1px 5px;border-radius:5px}

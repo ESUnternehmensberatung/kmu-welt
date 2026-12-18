@@ -39,4 +39,17 @@ window.KMU_CONFIG = {
 
 Das Formular sendet `typ`, `zeitpunkt`, `seite`, `herkunft` (UTM), `kontakt`, `einwilligung` sowie je nach Formular `foerdercheck` oder `businessplan` mit Kennzahlen.
 
+## Messung und Einwilligung
+
+`assets/consent.js` zeigt einen Einwilligungs-Banner, sobald in `assets/config.js` `gaId` (GA4) oder `adsId` (Google Ads) gesetzt ist. Google wird erst nach Zustimmung geladen (Consent Mode v2). Gemessene Ereignisse:
+
+| Ereignis | Auslöser |
+|---|---|
+| `use_generator`, `use_foerdercheck`, `use_branchenvorlage` | erste Nutzung eines Werkzeugs |
+| `begin_lead_form` | Anfrageformular geöffnet |
+| `file_download` | Businessplan-PDF erzeugt |
+| `generate_lead` | Anfrage übertragen (mit `lead_type`, `value`, Kapitalklasse, Bundesland) |
+
+In GA4 `generate_lead` als Schlüsselereignis markieren; für Google Ads die Conversion-Labels in `adsLeadLabel` / `adsPdfLabel` eintragen.
+
 Schriften (`assets/fonts/`) und jsPDF (`assets/vendor/`) werden lokal ausgeliefert, es gibt keine Verbindungen zu Drittanbietern außer beim Absenden einer Anfrage (Jotform, EU-Server).

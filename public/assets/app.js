@@ -158,7 +158,8 @@ const TXT={
   pro:['Profi-Businessplan anfragen','Bankfertiger Businessplan mit belegter Förderstrategie, Markt- und Wettbewerbsanalyse und geprüftem Finanzplan. Wir melden uns innerhalb eines Werktags mit einer Einschätzung.','Unverbindlich anfragen'],
   kontakt:['Beratung anfragen','Sag uns kurz, worum es geht. Wir melden uns innerhalb eines Werktags.','Anfrage senden']
 };
-function openLead(m,topic){
+function openLead(m0,t0){(window.kwTrack||(()=>{}))('begin_lead_form',{lead_type:m0});return openLead0(m0,t0)}
+function openLead0(m,topic){
   if(!dlg)return;mode=TXT[m]?m:'bp';
   $('#l_h').textContent=TXT[mode][0];$('#l_p').textContent=TXT[mode][1];$('#l_s').textContent=TXT[mode][2];
   $('#l_form').hidden=false;$('#l_done').hidden=true;$('#l_err').textContent='';
@@ -193,6 +194,11 @@ if(dlg){
     if(CFG.jotformId){
       try{await sendJotform(payload);sent=true}catch(err){sent=false}
     }
+    const track=window.kwTrack||(()=>{});
+    if(pdf)track('file_download',{file_name:'Businessplan-Basis.pdf',file_extension:'pdf',link_text:'Businessplan Basis-Version'});
+    if(sent)track('generate_lead',{lead_type:TYP[mode]||mode,value:mode==='pro'?50:mode==='bp'?20:10,currency:'EUR',
+      kapitalbedarf_klasse:c?(c.need<=25000?'bis 25k':c.need<=200000?'25k-200k':'ueber 200k'):'',
+      bundesland:$('#bl')?$('#bl').value:'',profi_gewuenscht:!!(payload.einwilligung.rueckruf_profi||mode==='pro')});
     if(CFG.leadEndpoint){
       try{const r=await fetch(CFG.leadEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});sent=r.ok}catch(err){sent=false}
     }
@@ -303,3 +309,13 @@ async function makePdf(pl,c){
 
 renderF();renderP();
 }
+
+/* Werkzeug-Nutzung einmal pro Seitenaufruf messen (nur mit Einwilligung, siehe consent.js) */
+(function(){
+  const once={};const t=(n,p)=>{if(once[n])return;once[n]=1;(window.kwTrack||(()=>{}))(n,p||{})};
+  const fc=document.getElementById('foerdercheck')||document.querySelector('[data-k]')&&document.querySelector('[data-k]').closest('section');
+  if(fc)fc.addEventListener('click',e=>{if(e.target.closest('[data-k]'))t('use_foerdercheck')});
+  const bl=document.getElementById('bl');if(bl)bl.addEventListener('change',()=>t('use_foerdercheck',{bundesland:bl.value}));
+  const gf=document.getElementById('f');if(gf)gf.addEventListener('input',()=>t('use_generator'));
+  document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>t('use_branchenvorlage',{vorlage:(b.dataset.href||'')})));
+})();
